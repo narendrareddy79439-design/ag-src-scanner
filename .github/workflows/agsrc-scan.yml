@@ -1,0 +1,29 @@
+name: AG-SRC Supply Chain Gate
+
+on:
+  pull_request:
+    paths:
+      - "**.py"
+      - "**.js"
+      - "package.json"
+      - "requirements.txt"
+
+jobs:
+  agsrc-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build AG-SRC Sandbox Image
+        run: docker build -t ag-src-sandbox:latest ./sandbox
+      - name: Scan Changed Files
+        run: |
+          for f in $(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -E '\.(py|js)$' || true); do
+            if [ -f "$f" ]; then
+              eco="pypi"
+              [[ "$f" == *.js ]] && eco="npm"
+              python3 agsrc_cli.py "$f" --eco "$eco" --docker
+            fi
+          done
