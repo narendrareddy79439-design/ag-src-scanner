@@ -7,7 +7,7 @@ Real-world supply chain security scanner for **PyPI** and **npm** packages featu
 - **CI/CD CLI & GitHub Action:** `agsrc_cli.py` exits `1` on `MALICIOUS` to block unsafe PRs automatically (`.github/workflows/agsrc-scan.yml`).
 
 ## Authors
-Narendra Reddy B S (1st Author) · R Anupam (2nd Author) · Project Guide: Dr. Rashmi K A  
+Narendra Reddy B S (1st Author) · R Anupama (2nd Author) · Project Guide: Dr. Rashmi K A  
 Dept. of CSE, SJC Institute of Technology, Chikkaballapur, Karnataka
 
 ## Quick Start (Ubuntu WSL / Linux)
